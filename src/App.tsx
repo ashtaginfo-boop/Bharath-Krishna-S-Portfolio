@@ -8,6 +8,7 @@ import {
   SiCanva,
 } from "react-icons/si";
 import { FaVideo, FaEnvelope, FaLinkedin, FaPhone, FaWhatsapp } from "react-icons/fa";
+import { HiDotsVertical } from "react-icons/hi";
 
 const posters = [
   { id: 1, title: "LOVE YOUR EYES", src: "/images/1.png" },
@@ -42,6 +43,7 @@ const tools = [
 export default function App() {
   const [current, setCurrent] = useState(0);
   const [activeSection, setActiveSection] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Health care slider interval
   useEffect(() => {
@@ -81,6 +83,17 @@ export default function App() {
     }
   };
 
+  const navItems = ["Home", "Posters", "Other", "Services", "About", "Tools", "Contact"];
+  const idMap: Record<string, string> = {
+    home: "home",
+    posters: "healthcare",
+    other: "other",
+    services: "services",
+    about: "about",
+    tools: "tools",
+    contact: "contact",
+  };
+
   return (
     <motion.div className="min-h-screen antialiased bg-gradient-to-b from-gray-900 via-slate-900 to-black text-slate-100">
       {/* Header */}
@@ -96,9 +109,12 @@ export default function App() {
         >
           Bharath Krishna S
         </motion.h1>
-        <nav className="flex flex-wrap gap-4 mt-2 text-sm sm:mt-0 opacity-90">
-          {["Home", "Posters", "Other", "Services", "About", "Tools", "Contact"].map(
-            (item, idx) => (
+
+        {/* Navbar */}
+        <nav className="flex items-center gap-4 mt-2 text-sm sm:mt-0 opacity-90">
+          {/* Desktop menu */}
+          <div className="hidden gap-4 sm:flex">
+            {navItems.map((item, idx) => (
               <motion.a
                 key={item}
                 href={`#${item.toLowerCase()}`}
@@ -107,28 +123,42 @@ export default function App() {
                     ? "text-amber-400 scale-110 font-semibold"
                     : "text-slate-100"
                 }`}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 + idx * 0.1 }}
-                whileHover={{ scale: 1.1, color: "#fbbf24" }}
                 onClick={(e) => {
                   e.preventDefault();
-                  const idMap: Record<string, string> = {
-                    home: "home",
-                    posters: "healthcare",
-                    other: "other",
-                    services: "services",
-                    about: "about",
-                    tools: "tools",
-                    contact: "contact",
-                  };
                   scrollToSection(idMap[item.toLowerCase()]);
                 }}
               >
                 {item}
               </motion.a>
-            )
-          )}
+            ))}
+          </div>
+
+          {/* Mobile 3-dot menu */}
+          <div className="relative sm:hidden">
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="p-2 text-xl"
+            >
+              <HiDotsVertical />
+            </button>
+
+            {menuOpen && (
+              <div className="absolute right-0 z-50 flex flex-col w-40 gap-2 p-4 rounded-lg bg-slate-800">
+                {navItems.map((item) => (
+                  <button
+                    key={item}
+                    className="text-left text-slate-100 hover:text-amber-400"
+                    onClick={() => {
+                      scrollToSection(idMap[item.toLowerCase()]);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
       </motion.header>
 
@@ -327,23 +357,14 @@ export default function App() {
         {/* About Me Section */}
         <section id="about" className="max-w-6xl px-4 py-12 mx-auto">
           <motion.div
-            className="grid items-center grid-cols-1 gap-8 md:grid-cols-2"
+            className="grid items-center grid-cols-1 gap-8 md:grid-cols-2 md:grid-flow-col"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <div className="space-y-4">
-              <h3 className="text-2xl font-semibold">About Me</h3>
-              <p className="max-w-lg text-slate-300">
-                I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
-              </p>
-              <p className="max-w-lg text-slate-300">
-                Skilled in Adobe Premiere Pro, After Effects, Photoshop, DaVinci Resolve, Canva, and CapCut. I aim to deliver professional and creative results for every project.
-              </p>
-            </div>
-            {/* Animated Circular Profile PNG */}
-            <div className="flex justify-center">
+            {/* Profile PNG */}
+            <div className="flex justify-center order-last md:order-first">
               <motion.div
                 className="p-1 rounded-full"
                 animate={{ borderColor: ["#fbbf24", "#38bdf8", "#f472b6", "#fbbf24"] }}
@@ -356,6 +377,17 @@ export default function App() {
                   className="w-40 h-40 rounded-full shadow-2xl md:w-56 md:h-56 lg:w-72 lg:h-72"
                 />
               </motion.div>
+            </div>
+
+            {/* About Text */}
+            <div className="order-first space-y-4 md:order-last">
+              <h3 className="text-2xl font-semibold">About Me</h3>
+              <p className="max-w-lg text-slate-300">
+                I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
+              </p>
+              <p className="max-w-lg text-slate-300">
+                Skilled in Adobe Premiere Pro, After Effects, Photoshop, DaVinci Resolve, Canva, and CapCut. I aim to deliver professional and creative results for every project.
+              </p>
             </div>
           </motion.div>
         </section>
