@@ -1,31 +1,40 @@
-name: Deploy to GitHub Pages
+name: Deploy Portfolio
 
 on:
   push:
     branches:
-      - main   # deploy whenever you push to main branch
+      - main
 
 jobs:
-  build-deploy:
+  deploy:
+    name: Deploy to Vercel
     runs-on: ubuntu-latest
 
     steps:
+      # 1️⃣ Checkout the repo
       - name: Checkout repository
         uses: actions/checkout@v3
 
+      # 2️⃣ Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: '20'
 
+      # 3️⃣ Install dependencies
       - name: Install dependencies
         run: npm install
 
+      # 4️⃣ Build project
       - name: Build project
         run: npm run build
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v6
+      # 5️⃣ Deploy to Vercel
+      - name: Vercel Deployment
+        uses: amondnet/vercel-action@v20
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          vercel-token: ${{ secrets.VERCEL_TOKEN }} # Add your Vercel token in repo secrets
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }} # Add your Vercel org ID in repo secrets
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }} # Add your Vercel project ID in repo secrets
+          working-directory: . 
+          prod: true
