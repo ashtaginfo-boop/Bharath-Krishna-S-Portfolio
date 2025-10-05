@@ -41,8 +41,9 @@ const tools = [
 
 export default function App() {
   const [current, setCurrent] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
 
-  // Health Care Slider autoplay
+  // Health care slider interval
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => (prev + 1) % healthcarePosters.length);
@@ -50,45 +51,89 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
+  // Scroll detection for navbar
+  useEffect(() => {
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.6 }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => sections.forEach((section) => observer.unobserve(section));
+  }, []);
+
   const nextPoster = () =>
     setCurrent((prev) => (prev + 1) % healthcarePosters.length);
   const prevPoster = () =>
     setCurrent((prev) => (prev - 1 + healthcarePosters.length) % healthcarePosters.length);
 
+  // Smooth scroll helper
+  const scrollToSection = (id: string) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <motion.div className="min-h-screen antialiased bg-gradient-to-b from-gray-900 via-slate-900 to-black text-slate-100">
       {/* Header */}
       <motion.header
-        className="flex items-center justify-between max-w-6xl px-6 py-6 mx-auto"
+        className="sticky top-0 z-50 flex flex-wrap items-center justify-between max-w-6xl px-4 py-6 mx-auto"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
         <motion.h1
-          className="text-xl font-semibold tracking-tight md:text-2xl"
+          className="text-xl font-semibold tracking-tight md:text-2xl whitespace-nowrap"
           whileHover={{ scale: 1.1, color: "#fbbf24" }}
         >
           Bharath Krishna S
         </motion.h1>
-        <nav className="space-x-4 text-sm opacity-90">
-          {["Home", "Portfolio", "Tools", "Contact"].map((item, idx) => (
-            <motion.a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="hover:underline"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + idx * 0.1 }}
-              whileHover={{ scale: 1.1, color: "#fbbf24" }}
-            >
-              {item}
-            </motion.a>
-          ))}
+        <nav className="flex flex-wrap gap-4 mt-2 text-sm sm:mt-0 opacity-90">
+          {["Home", "Posters", "Other", "Services", "About", "Tools", "Contact"].map(
+            (item, idx) => (
+              <motion.a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className={`hover:underline transition-all ${
+                  activeSection === item.toLowerCase()
+                    ? "text-amber-400 scale-110 font-semibold"
+                    : "text-slate-100"
+                }`}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + idx * 0.1 }}
+                whileHover={{ scale: 1.1, color: "#fbbf24" }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const idMap: Record<string, string> = {
+                    home: "home",
+                    posters: "healthcare",
+                    other: "other",
+                    services: "services",
+                    about: "about",
+                    tools: "tools",
+                    contact: "contact",
+                  };
+                  scrollToSection(idMap[item.toLowerCase()]);
+                }}
+              >
+                {item}
+              </motion.a>
+            )
+          )}
         </nav>
       </motion.header>
 
       <motion.main
-        className="max-w-6xl px-6 pb-20 mx-auto"
+        className="max-w-6xl px-4 pb-20 mx-auto"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
@@ -124,26 +169,25 @@ export default function App() {
             </motion.p>
             <motion.div
               variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
-              className="flex gap-3"
+              className="flex flex-wrap gap-3"
             >
-              <a
-                href="#healthcare"
+              <button
+                onClick={() => scrollToSection("healthcare")}
                 className="inline-flex items-center gap-2 px-4 py-2 text-black bg-amber-400 rounded-2xl hover:scale-105"
               >
                 View Portfolio
-              </a>
-              <a
-                href="#contact"
+              </button>
+              <button
+                onClick={() => scrollToSection("contact")}
                 className="inline-flex items-center gap-2 px-4 py-2 border rounded-2xl hover:bg-slate-800"
               >
                 Contact
-              </a>
+              </button>
             </motion.div>
           </motion.div>
 
-          {/* Showcase Video */}
           <div className="w-full">
-            <div className="p-6 shadow-2xl bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl">
+            <div className="p-4 shadow-2xl bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl">
               <div className="relative flex items-center justify-center h-64 overflow-hidden md:h-80 rounded-xl">
                 <video
                   src="/images/showcase.mp4"
@@ -245,6 +289,77 @@ export default function App() {
           </div>
         </section>
 
+        {/* Services Section */}
+        <section id="services" className="max-w-6xl px-4 py-12 mx-auto bg-slate-900/20 rounded-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="mb-8 text-center"
+          >
+            <h3 className="text-2xl font-semibold">Services I Offer</h3>
+            <p className="max-w-xl mx-auto mt-2 text-slate-300">
+              I provide a range of services to bring your ideas to life with professional visual content.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+            {[
+              { title: "Motion Graphics", desc: "Create dynamic animations for videos, ads, and social media.", icon: <FaVideo size={28} /> },
+              { title: "Poster Design", desc: "Design visually striking posters for events, campaigns, and promotions.", icon: <SiAdobephotoshop size={28} /> },
+              { title: "Video Editing", desc: "Edit and enhance videos for projects, ads, and YouTube content.", icon: <SiAdobepremierepro size={28} /> },
+              { title: "Social Media Content", desc: "Craft engaging content optimized for Instagram, Facebook, and YouTube.", icon: <SiCanva size={28} /> },
+            ].map((service) => (
+              <motion.div
+                key={service.title}
+                className="flex flex-col items-center p-6 transition cursor-pointer bg-slate-800 rounded-xl hover:bg-amber-400 hover:text-black"
+                whileHover={{ scale: 1.05 }}
+              >
+                <div className="mb-4 text-amber-300">{service.icon}</div>
+                <h4 className="text-lg font-semibold">{service.title}</h4>
+                <p className="mt-2 text-center text-slate-200">{service.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* About Me Section */}
+        <section id="about" className="max-w-6xl px-4 py-12 mx-auto">
+          <motion.div
+            className="grid items-center grid-cols-1 gap-8 md:grid-cols-2"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="space-y-4">
+              <h3 className="text-2xl font-semibold">About Me</h3>
+              <p className="max-w-lg text-slate-300">
+                I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
+              </p>
+              <p className="max-w-lg text-slate-300">
+                Skilled in Adobe Premiere Pro, After Effects, Photoshop, DaVinci Resolve, Canva, and CapCut. I aim to deliver professional and creative results for every project.
+              </p>
+            </div>
+            {/* Animated Circular Profile PNG */}
+            <div className="flex justify-center">
+              <motion.div
+                className="p-1 rounded-full"
+                animate={{ borderColor: ["#fbbf24", "#38bdf8", "#f472b6", "#fbbf24"] }}
+                transition={{ duration: 4, repeat: Infinity, repeatType: "loop" }}
+                style={{ borderWidth: "4px", borderStyle: "solid" }}
+              >
+                <img
+                  src="/images/profile.png"
+                  alt="Bharath Krishna S"
+                  className="w-40 h-40 rounded-full shadow-2xl md:w-56 md:h-56 lg:w-72 lg:h-72"
+                />
+              </motion.div>
+            </div>
+          </motion.div>
+        </section>
+
         {/* Contact Section */}
         <section id="contact" className="p-6 mt-12 bg-slate-900/40 rounded-2xl">
           <motion.div
@@ -293,7 +408,7 @@ export default function App() {
       </motion.main>
 
       <motion.footer
-        className="py-6 text-xs text-center text-slate-500"
+        className="py-6 text-xs text-center text-slate-400"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
