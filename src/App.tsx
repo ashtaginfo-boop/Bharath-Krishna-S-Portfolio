@@ -366,15 +366,7 @@ export default function App() {
             {/* About Text */}
             <div className="order-first space-y-4 md:order-last">
               <h3 className="text-2xl font-semibold">About Me</h3>
-              <p className="max-w-lg text-slate-300">
-                I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
-              </p>
-              <p className="max-w-lg text-slate-300">
-                Skilled in Adobe Premiere Pro, After Effects, Photoshop, DaVinci Resolve, Canva, and CapCut. I aim to deliver professional and creative results for every project.
-              </p>
-            </div>
-
-            {/* Profile PNG */}
+              {/* Profile PNG */}
             <div className="flex justify-center order-last md:order-first">
               <motion.div
                 className="p-1 rounded-full"
@@ -389,6 +381,15 @@ export default function App() {
                 />
               </motion.div>
             </div>
+              <p className="max-w-lg text-slate-300">
+                I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
+              </p>
+              <p className="max-w-lg text-slate-300">
+                Skilled in Adobe Premiere Pro, After Effects, Photoshop, DaVinci Resolve, Canva, and CapCut. I aim to deliver professional and creative results for every project.
+              </p>
+            </div>
+
+            
           </motion.div>
         </section>
 
