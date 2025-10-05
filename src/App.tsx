@@ -114,7 +114,7 @@ export default function App() {
         <nav className="flex items-center gap-4 mt-2 text-sm sm:mt-0 opacity-90">
           {/* Desktop menu */}
           <div className="hidden gap-4 sm:flex">
-            {navItems.map((item, idx) => (
+            {navItems.map((item) => (
               <motion.a
                 key={item}
                 href={`#${item.toLowerCase()}`}
@@ -205,7 +205,7 @@ export default function App() {
                 onClick={() => scrollToSection("healthcare")}
                 className="inline-flex items-center gap-2 px-4 py-2 text-black bg-amber-400 rounded-2xl hover:scale-105"
               >
-                View Portfolio
+                View Designs
               </button>
               <button
                 onClick={() => scrollToSection("contact")}
@@ -357,14 +357,14 @@ export default function App() {
         {/* About Me Section */}
         <section id="about" className="max-w-6xl px-4 py-12 mx-auto">
           <motion.div
-            className="grid items-center grid-cols-1 gap-8 md:grid-cols-2 md:grid-flow-col"
+            className="grid items-center grid-cols-1 gap-8 md:grid-cols-2"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
             {/* Profile PNG */}
-            <div className="flex justify-center order-last md:order-first">
+            <div className="flex justify-center md:order-first">
               <motion.div
                 className="p-1 rounded-full"
                 animate={{ borderColor: ["#fbbf24", "#38bdf8", "#f472b6", "#fbbf24"] }}
@@ -380,7 +380,7 @@ export default function App() {
             </div>
 
             {/* About Text */}
-            <div className="order-first space-y-4 md:order-last">
+            <div className="space-y-4 md:order-last">
               <h3 className="text-2xl font-semibold">About Me</h3>
               <p className="max-w-lg text-slate-300">
                 I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
