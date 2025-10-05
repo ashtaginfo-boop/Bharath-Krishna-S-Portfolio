@@ -45,7 +45,6 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Health care slider interval
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => (prev + 1) % healthcarePosters.length);
@@ -53,7 +52,6 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
-  // Scroll detection for navbar
   useEffect(() => {
     const sections = document.querySelectorAll("section");
     const observer = new IntersectionObserver(
@@ -75,7 +73,6 @@ export default function App() {
   const prevPoster = () =>
     setCurrent((prev) => (prev - 1 + healthcarePosters.length) % healthcarePosters.length);
 
-  // Smooth scroll helper
   const scrollToSection = (id: string) => {
     const section = document.getElementById(id);
     if (section) {
@@ -336,38 +333,35 @@ export default function App() {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
             {[
-            { title: "Motion Graphics", desc: "Create dynamic animations for videos, ads, and social media.", icon: <FaVideo size={28} /> },
-            { title: "Poster Design", desc: "Design visually striking posters for events, campaigns, and promotions.", icon: <SiAdobephotoshop size={28} /> },
-            { title: "Video Editing", desc: "Edit and enhance videos for projects, ads, and YouTube content.", icon: <SiAdobepremierepro size={28} /> },
-            { title: "Social Media Content", desc: "Craft engaging content optimized for Instagram, Facebook, and YouTube.", icon: <SiCanva size={28} /> },
-          ].map((service) => (
-            <motion.div
-              key={service.title}
-              className="flex flex-col items-center p-6 transition cursor-pointer bg-slate-800 rounded-xl hover:bg-amber-400 hover:text-black"
-              whileHover={{ scale: 1.05 }}
-            >
-              <div className="mb-4 text-amber-300">{service.icon}</div>
-              <h4 className="text-lg font-semibold">{service.title}</h4>
-              <p className="mt-2 text-center text-slate-200">{service.desc}</p>
-            </motion.div>
-          ))}
+              { title: "Motion Graphics", desc: "Create dynamic animations for videos, ads, and social media.", icon: <FaVideo size={28} /> },
+              { title: "Poster Design", desc: "Design visually striking posters for events, campaigns, and promotions.", icon: <SiAdobephotoshop size={28} /> },
+              { title: "Video Editing", desc: "Edit and enhance videos for projects, ads, and YouTube content.", icon: <SiAdobepremierepro size={28} /> },
+              { title: "Social Media Content", desc: "Craft engaging content optimized for Instagram, Facebook, and YouTube.", icon: <SiCanva size={28} /> },
+            ].map((service) => (
+              <motion.div
+                key={service.title}
+                className="flex flex-col items-center p-6 transition cursor-pointer bg-slate-800 rounded-xl hover:bg-amber-400 hover:text-black"
+                whileHover={{ scale: 1.05 }}
+              >
+                <div className="mb-4 text-amber-300">{service.icon}</div>
+                <h4 className="text-lg font-semibold">{service.title}</h4>
+                <p className="mt-2 text-center text-slate-200">{service.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </section>
 
         {/* About Me Section */}
         <section id="about" className="max-w-6xl px-4 py-12 mx-auto">
           <motion.div
-            className="grid items-center grid-cols-1 gap-8 md:grid-cols-2"
+            className="grid items-center grid-cols-1 gap-8 p-6 md:grid-cols-2 bg-slate-800/20 rounded-2xl"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            {/* About Text */}
-            <div className="order-first space-y-4 md:order-last">
-              <h3 className="text-2xl font-semibold">About Me</h3>
-              {/* Profile PNG */}
-            <div className="flex justify-center order-last md:order-first">
+            {/* Profile PNG */}
+            <div className="flex justify-center order-last md:justify-start md:order-first">
               <motion.div
                 className="p-1 rounded-full"
                 animate={{ borderColor: ["#fbbf24", "#38bdf8", "#f472b6", "#fbbf24"] }}
@@ -381,15 +375,17 @@ export default function App() {
                 />
               </motion.div>
             </div>
-              <p className="max-w-lg text-slate-300">
+
+            {/* About Text */}
+            <div className="flex flex-col justify-center order-first space-y-4 text-center md:order-last md:text-left">
+              <h3 className="text-3xl font-bold text-amber-400">About Me</h3>
+              <p className="text-base leading-relaxed text-slate-300 md:text-lg">
                 I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
               </p>
-              <p className="max-w-lg text-slate-300">
+              <p className="text-base leading-relaxed text-slate-300 md:text-lg">
                 Skilled in Adobe Premiere Pro, After Effects, Photoshop, DaVinci Resolve, Canva, and CapCut. I aim to deliver professional and creative results for every project.
               </p>
             </div>
-
-            
           </motion.div>
         </section>
 
@@ -452,4 +448,3 @@ export default function App() {
     </motion.div>
   );
 }
-
