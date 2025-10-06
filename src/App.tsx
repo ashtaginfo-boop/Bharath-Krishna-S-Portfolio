@@ -197,7 +197,7 @@ export default function App() {
                 onClick={() => scrollToSection("healthcare")}
                 className="inline-flex items-center gap-2 px-4 py-2 text-black bg-amber-400 rounded-2xl hover:scale-105"
               >
-                View Designs
+                View My Works
               </button>
               <button
                 onClick={() => scrollToSection("contact")}
@@ -405,19 +405,21 @@ export default function App() {
               <p className="text-base leading-relaxed text-slate-300 md:text-lg">
                 With expertise in Adobe Creative Suite and various design tools, I bring precision, creativity, and professionalism to every project I take on.
               </p>
-              <button
-                onClick={() => scrollToSection("contact")}
-                className="self-center px-6 py-2 mt-4 text-black bg-amber-400 rounded-2xl md:self-start hover:scale-105"
-              >
-                Get in Touch
-              </button>
+              
             </div>
           </motion.div>
         </section>
 
         {/* Contact Section */}
         <section id="contact" className="py-12">
-          <h3 className="mb-6 text-2xl font-semibold text-center">Get in Touch</h3>
+          <center>
+          <button
+                onClick={() => scrollToSection("contact")}
+                className="self-center px-6 py-2 mt-4 text-black bg-amber-400 rounded-2xl md:self-start hover:scale-105"
+              >
+                Get in Touch
+              </button>
+          <h3 className="mb-6 text-2xl font-semibold text-center"></h3>
           <div className="flex flex-wrap justify-center gap-6 text-lg">
             <a href="mailto:bharathkrishna@example.com" className="flex items-center gap-2 hover:text-amber-400">
               <FaEnvelope /> Email
@@ -431,9 +433,12 @@ export default function App() {
             <a href="https://linkedin.com/in/bharathkrishna" target="_blank" className="flex items-center gap-2 hover:text-amber-400">
               <FaLinkedin /> LinkedIn
             </a>
-          </div>
+            </div>
+            </center>
         </section>
+        
       </motion.main>
     </motion.div>
+    
   );
 }
