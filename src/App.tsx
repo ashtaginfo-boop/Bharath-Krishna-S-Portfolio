@@ -75,9 +75,7 @@ export default function App() {
 
   const scrollToSection = (id: string) => {
     const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
+    if (section) section.scrollIntoView({ behavior: "smooth" });
   };
 
   const navItems = ["Home", "Posters", "Other", "Services", "About", "Tools", "Contact"];
@@ -132,10 +130,7 @@ export default function App() {
 
           {/* Mobile 3-dot menu */}
           <div className="relative sm:hidden">
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="p-2 text-xl"
-            >
+            <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 text-xl">
               <HiDotsVertical />
             </button>
 
@@ -294,21 +289,28 @@ export default function App() {
           </div>
         </section>
 
-        {/* Other Designs Slider */}
+        {/* ✅ Updated Other Designs Slider */}
         <section id="other" className="py-12">
           <h3 className="mb-6 text-2xl font-semibold text-center">Other Designs</h3>
-          <div className="relative overflow-hidden">
+          <div className="relative w-full overflow-hidden">
             <motion.div
-              className="flex gap-4"
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{ repeat: Infinity, duration: otherPosters.length * 3, ease: "linear" }}
+              className="flex gap-4 w-max"
+              animate={{ x: ["0%", "-100%"] }}
+              transition={{
+                repeat: Infinity,
+                duration: otherPosters.length * 4,
+                ease: "linear",
+              }}
             >
               {otherPosters.concat(otherPosters).map((poster, idx) => (
-                <div key={idx} className="flex-shrink-0 w-auto">
+                <div
+                  key={idx}
+                  className="flex-shrink-0 min-w-[220px] sm:min-w-[260px] md:min-w-[300px] flex justify-center"
+                >
                   <img
                     src={poster.src}
                     alt={poster.title}
-                    className="object-contain rounded-lg h-60"
+                    className="object-contain h-48 transition-transform duration-300 shadow-lg rounded-xl sm:h-56 md:h-64 hover:scale-105"
                   />
                 </div>
               ))}
@@ -333,10 +335,26 @@ export default function App() {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
             {[
-              { title: "Motion Graphics", desc: "Create dynamic animations for videos, ads, and social media.", icon: <FaVideo size={28} /> },
-              { title: "Poster Design", desc: "Design visually striking posters for events, campaigns, and promotions.", icon: <SiAdobephotoshop size={28} /> },
-              { title: "Video Editing", desc: "Edit and enhance videos for projects, ads, and YouTube content.", icon: <SiAdobepremierepro size={28} /> },
-              { title: "Social Media Content", desc: "Craft engaging content optimized for Instagram, Facebook, and YouTube.", icon: <SiCanva size={28} /> },
+              {
+                title: "Motion Graphics",
+                desc: "Create dynamic animations for videos, ads, and social media.",
+                icon: <FaVideo size={28} />,
+              },
+              {
+                title: "Poster Design",
+                desc: "Design visually striking posters for events, campaigns, and promotions.",
+                icon: <SiAdobephotoshop size={28} />,
+              },
+              {
+                title: "Video Editing",
+                desc: "Edit and enhance videos for projects, ads, and YouTube content.",
+                icon: <SiAdobepremierepro size={28} />,
+              },
+              {
+                title: "Social Media Content",
+                desc: "Craft engaging content optimized for Instagram, Facebook, and YouTube.",
+                icon: <SiCanva size={28} />,
+              },
             ].map((service) => (
               <motion.div
                 key={service.title}
@@ -364,7 +382,9 @@ export default function App() {
             <div className="flex justify-center order-last md:justify-start md:order-first">
               <motion.div
                 className="p-1 rounded-full"
-                animate={{ borderColor: ["#fbbf24", "#38bdf8", "#f472b6", "#fbbf24"] }}
+                animate={{
+                  borderColor: ["#fbbf24", "#38bdf8", "#f472b6", "#fbbf24"],
+                }}
                 transition={{ duration: 4, repeat: Infinity, repeatType: "loop" }}
                 style={{ borderWidth: "4px", borderStyle: "solid" }}
               >
@@ -383,68 +403,37 @@ export default function App() {
                 I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
               </p>
               <p className="text-base leading-relaxed text-slate-300 md:text-lg">
-                Skilled in Adobe Premiere Pro, After Effects, Photoshop, DaVinci Resolve, Canva, and CapCut. I aim to deliver professional and creative results for every project.
+                With expertise in Adobe Creative Suite and various design tools, I bring precision, creativity, and professionalism to every project I take on.
               </p>
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="self-center px-6 py-2 mt-4 text-black bg-amber-400 rounded-2xl md:self-start hover:scale-105"
+              >
+                Get in Touch
+              </button>
             </div>
           </motion.div>
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="p-6 mt-12 bg-slate-900/40 rounded-2xl">
-          <motion.div
-            className="flex flex-col items-center gap-4 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h4 className="text-2xl font-semibold">Get in Touch</h4>
-            <p className="max-w-md text-slate-300">
-              I'm open to freelance projects, collaborations, and commissions. Connect with me through email, LinkedIn, phone, or WhatsApp.
-            </p>
-            <div className="flex flex-col gap-4 mt-4 md:flex-row">
-              <a
-                href="mailto:bharath290520@gmail.com"
-                className="flex items-center gap-2 px-4 py-2 transition rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-black"
-              >
-                <FaEnvelope size={20} /> Email
-              </a>
-              <a
-                href="https://www.linkedin.com/in/bharath-krishna-s-ba29752b4"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2 transition rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-black"
-              >
-                <FaLinkedin size={20} /> LinkedIn
-              </a>
-              <a
-                href="tel:+919080226656"
-                className="flex items-center gap-2 px-4 py-2 transition rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-black"
-              >
-                <FaPhone size={20} /> Phone
-              </a>
-              <a
-                href="https://wa.me/919080226656"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2 transition rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-black"
-              >
-                <FaWhatsapp size={20} /> WhatsApp
-              </a>
-            </div>
-          </motion.div>
+        <section id="contact" className="py-12">
+          <h3 className="mb-6 text-2xl font-semibold text-center">Get in Touch</h3>
+          <div className="flex flex-wrap justify-center gap-6 text-lg">
+            <a href="mailto:bharathkrishna@example.com" className="flex items-center gap-2 hover:text-amber-400">
+              <FaEnvelope /> Email
+            </a>
+            <a href="tel:+1234567890" className="flex items-center gap-2 hover:text-amber-400">
+              <FaPhone /> Call
+            </a>
+            <a href="https://wa.me/1234567890" target="_blank" className="flex items-center gap-2 hover:text-amber-400">
+              <FaWhatsapp /> WhatsApp
+            </a>
+            <a href="https://linkedin.com/in/bharathkrishna" target="_blank" className="flex items-center gap-2 hover:text-amber-400">
+              <FaLinkedin /> LinkedIn
+            </a>
+          </div>
         </section>
       </motion.main>
-
-      <motion.footer
-        className="py-6 text-xs text-center text-slate-400"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1 }}
-      >
-        © 2025 Bharath Krishna S — All rights reserved
-      </motion.footer>
     </motion.div>
   );
 }
