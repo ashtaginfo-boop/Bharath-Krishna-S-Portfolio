@@ -1,490 +1,931 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  SiAdobepremierepro,
-  SiAdobeaftereffects,
-  SiAdobephotoshop,
-  SiAdobeillustrator, // ✅ Added Illustrator
-  SiDavinciresolve,
-  SiCanva,
-} from "react-icons/si";
-import { FaVideo, FaEnvelope, FaLinkedin, FaPhone, FaWhatsapp } from "react-icons/fa";
-import { HiDotsVertical } from "react-icons/hi";
+  Instagram,
+  Youtube,
+  Music,
+  Disc,
+  Headphones,
+  Radio,
+  Waves,
+  Menu,
+  X,
+  Sparkles,
+  Play,
+  ExternalLink,
+  Pause,
+  Volume2,
+  VolumeX
+} from 'lucide-react';
 
-const posters = [
-  { id: 1, title: "LOVE YOUR EYES", src: "/images/1.png" },
-  { id: 2, title: "EARLY DETECTION SAVES LIVES", src: "/images/2.png" },
-  { id: 3, title: "A SIGN OF WEAKNESS", src: "/images/3.png" },
-  { id: 4, title: "EARLY DETECTION SAVES LIVES", src: "/images/4.png" },
-  { id: 5, title: "Diwali", src: "/images/5.png" },
-  { id: 6, title: "UNACCEPTABLE WORLD", src: "/images/6.png" },
-  { id: 7, title: "One Day, One Focus", src: "/images/7.png" },
-  { id: 8, title: "Minute Safety", src: "/images/8.png" },
-  { id: 9, title: "Restaurant Psoriatic Disease", src: "/images/9.png" },
-  { id: 10, title: "School App Launch", src: "/images/10.png" },
-  { id: 11, title: "World Wetlands Day", src: "/images/11.png" },
-  { id: 12, title: "Glow Like Never Before", src: "/images/12.png" },
-  { id: 13, title: "Product Design", src: "/images/13.png" },
-  { id: 14, title: "School Admission", src: "/images/14.png" },
-  { id: 15, title: "Guest Lecture", src: "/images/15.png" },
-];
+type FeatureProps = {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+  delay?: number;
+};
 
-const healthcarePosters = posters.slice(0, 9);
-const otherPosters = posters.slice(9);
+function Feature({ icon, title, desc, delay = 0 }: FeatureProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay }}
+      whileHover={{ scale: 1.05, y: -8 }}
+      whileTap={{ scale: 0.98 }}
+      className="relative p-8 overflow-hidden transition-all duration-500 border group bg-gradient-to-br from-slate-900/80 via-slate-800/50 to-slate-900/80 rounded-3xl border-slate-700/30 backdrop-blur-xl hover:border-cyan-500/40"
+    >
+      <motion.div
+        className="absolute inset-0 opacity-0 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-purple-500/10 group-hover:opacity-100"
+        transition={{ duration: 0.5 }}
+      />
 
-// ✅ Updated Tools List
-const tools = [
-  { name: "Premiere Pro", icon: <SiAdobepremierepro size={28} /> },
-  { name: "After Effects", icon: <SiAdobeaftereffects size={28} /> },
-  { name: "Photoshop", icon: <SiAdobephotoshop size={28} /> },
-  { name: "Illustrator", icon: <SiAdobeillustrator size={28} /> }, // ✅ Illustrator Added
-  { name: "DaVinci Resolve", icon: <SiDavinciresolve size={28} /> },
-  { name: "Canva", icon: <SiCanva size={28} /> },
-  { name: "CapCut", icon: <FaVideo size={28} /> },
-];
+      <div className="relative z-10 flex flex-col items-center gap-4 text-center">
+        <motion.div
+          whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.1 }}
+          transition={{ duration: 0.5 }}
+          className="p-4 text-cyan-400 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20"
+        >
+          {React.cloneElement(icon as React.ReactElement, { size: 32 })}
+        </motion.div>
+        <h3 className="text-xl font-bold text-white">{title}</h3>
+        <p className="text-sm leading-relaxed text-slate-400">{desc}</p>
+      </div>
 
-export default function App() {
-  const [current, setCurrent] = useState(0);
-  const [activeSection, setActiveSection] = useState("home");
-  const [menuOpen, setMenuOpen] = useState(false);
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: delay + 0.2 }}
+      />
+    </motion.div>
+  );
+}
+
+type LyricsModalProps = {
+  isOpen: boolean;
+  onClose: () => void;
+  lyrics: string;
+  title: string;
+  instagramUrl?: string;
+};
+
+const LyricsModal: React.FC<LyricsModalProps> = ({ isOpen, onClose, lyrics, title, instagramUrl }) => {
+  if (!isOpen) return null;
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      >
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.9, opacity: 0 }}
+          onClick={(e) => e.stopPropagation()}
+          className="relative w-full max-w-2xl max-h-[80vh] overflow-hidden border bg-gradient-to-br from-slate-900/95 via-slate-800/95 to-slate-900/95 backdrop-blur-xl rounded-3xl border-slate-700/50 shadow-2xl shadow-cyan-500/20"
+        >
+          <div className="sticky top-0 z-10 flex items-center justify-between p-6 border-b bg-slate-900/90 backdrop-blur-xl border-slate-700/50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20">
+                <Music className="text-cyan-400" size={24} />
+              </div>
+              <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
+                {title}
+              </h3>
+            </div>
+            <motion.button
+              whileHover={{ scale: 1.1, rotate: 90 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={onClose}
+              className="p-2 transition-colors duration-300 rounded-full text-slate-400 hover:text-white hover:bg-slate-800"
+            >
+              <X size={24} />
+            </motion.button>
+          </div>
+
+          <div className="p-6 overflow-y-auto max-h-[calc(80vh-140px)]">
+            <p className="text-base leading-relaxed text-slate-300 whitespace-pre-line">
+              {lyrics}
+            </p>
+          </div>
+
+          {instagramUrl && (
+            <div className="sticky bottom-0 p-6 border-t bg-slate-900/90 backdrop-blur-xl border-slate-700/50">
+              <motion.a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="flex items-center justify-center w-full gap-2 px-6 py-3 font-semibold text-white transition-all duration-300 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600"
+              >
+                <Play size={20} />
+                Watch on Instagram
+              </motion.a>
+            </div>
+          )}
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
+type SongCardProps = {
+  lyrics: string;
+  title: string;
+  index: number;
+  instagramUrl?: string;
+};
+
+const SongCard = ({ lyrics, title, index, instagramUrl }: SongCardProps) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  return (
+    <>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.5, delay: index * 0.05 }}
+        whileHover={{ scale: 1.02, y: -5 }}
+        className="relative overflow-hidden transition-all duration-500 border shadow-2xl group bg-gradient-to-br from-slate-900/90 via-slate-800/70 to-slate-900/90 border-slate-700/30 rounded-3xl hover:shadow-cyan-500/20 hover:border-cyan-500/40 backdrop-blur-xl"
+      >
+        <motion.div
+          className="absolute inset-0 opacity-0 bg-gradient-to-br from-cyan-500/5 via-blue-500/5 to-purple-500/5 group-hover:opacity-100"
+          transition={{ duration: 0.5 }}
+        />
+
+        <div className="relative z-10 p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <motion.div
+              initial={{ rotate: 0 }}
+              whileHover={{ rotate: 360 }}
+              transition={{ duration: 0.6 }}
+              className="p-2 rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20"
+            >
+              <Music className="text-cyan-400" size={20} />
+            </motion.div>
+
+            {instagramUrl && (
+              <motion.a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-2 px-3 py-1 text-xs font-semibold text-white transition-all duration-300 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600"
+              >
+                <Play size={12} />
+                Watch
+              </motion.a>
+            )}
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
+              {title}
+            </h3>
+            <p className="text-sm leading-relaxed text-slate-300 whitespace-pre-line line-clamp-6">
+              {lyrics}
+            </p>
+          </div>
+
+          <motion.div
+            className="pt-4 border-t border-slate-700/50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+          >
+            <motion.button
+              whileHover={{ x: 5 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => setIsModalOpen(true)}
+              className="flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300"
+            >
+              Read full lyrics
+              <ExternalLink size={14} />
+            </motion.button>
+          </motion.div>
+        </div>
+
+        <motion.div
+          className="absolute top-0 right-0 w-32 h-32 rounded-full opacity-20 bg-gradient-to-br from-cyan-500 to-blue-500 blur-3xl"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.2, 0.3, 0.2],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+      </motion.div>
+
+      <LyricsModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        lyrics={lyrics}
+        title={title}
+        instagramUrl={instagramUrl}
+      />
+    </>
+  );
+};
+
+const FloatingMusicNote = ({ delay = 0, left = '10%' }: { delay?: number; left?: string }) => {
+  return (
+    <motion.div
+      className="absolute text-cyan-400/10"
+      style={{ left }}
+      initial={{ y: '100vh', opacity: 0 }}
+      animate={{
+        y: '-100vh',
+        opacity: [0, 0.3, 0.3, 0],
+        rotate: [0, 180, 360],
+      }}
+      transition={{
+        duration: 20,
+        repeat: Infinity,
+        delay,
+        ease: 'linear',
+      }}
+    >
+      <Music size={40} />
+    </motion.div>
+  );
+};
+
+const ParallaxBackground = () => {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % healthcarePosters.length);
-    }, 3000);
-    return () => clearInterval(interval);
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({
+        x: (e.clientX / window.innerWidth - 0.5) * 20,
+        y: (e.clientY / window.innerHeight - 0.5) * 20,
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
+
+  return (
+    <div className="fixed inset-0 overflow-hidden pointer-events-none">
+      <motion.div
+        className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-3xl"
+        style={{ top: '10%', left: '10%' }}
+        animate={{
+          x: mousePosition.x,
+          y: mousePosition.y,
+          scale: [1, 1.2, 1],
+        }}
+        transition={{ duration: 0.5, scale: { duration: 4, repeat: Infinity } }}
+      />
+      <motion.div
+        className="absolute rounded-full w-96 h-96 bg-gradient-to-r from-purple-500/20 to-pink-500/20 blur-3xl"
+        style={{ bottom: '10%', right: '10%' }}
+        animate={{
+          x: -mousePosition.x,
+          y: -mousePosition.y,
+          scale: [1, 1.3, 1],
+        }}
+        transition={{ duration: 0.5, scale: { duration: 5, repeat: Infinity } }}
+      />
+    </div>
+  );
+};
+
+type MusicPlayerProps = {
+  isPlaying: boolean;
+  isMuted: boolean;
+  onPlayPause: () => void;
+  onMuteToggle: () => void;
+};
+
+const MusicPlayer: React.FC<MusicPlayerProps> = ({ isPlaying, isMuted, onPlayPause, onMuteToggle }) => {
+  return (
+    <motion.div
+      initial={{ y: 100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 1.5, duration: 0.6 }}
+      className="fixed z-50 shadow-2xl bottom-6 right-6 shadow-cyan-500/20"
+    >
+      <div className="flex items-center gap-3 px-4 py-3 border bg-slate-900/95 backdrop-blur-xl rounded-2xl border-slate-700/50">
+        <motion.div
+          animate={isPlaying ? { rotate: 360 } : {}}
+          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+          className="text-cyan-400"
+        >
+          <Disc size={24} />
+        </motion.div>
+
+        <div className="flex items-center gap-2">
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={onPlayPause}
+            className="p-2 transition-all duration-300 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
+          >
+            {isPlaying ? <Pause size={18} className="text-white" /> : <Play size={18} className="text-white" />}
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={onMuteToggle}
+            className="p-2 transition-colors duration-300 rounded-full text-slate-400 bg-slate-800/50 hover:text-white hover:bg-slate-800"
+          >
+            {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+          </motion.button>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+const Footer: React.FC = () => {
+  return (
+    <footer className="relative py-12 overflow-hidden border-t bg-gradient-to-b from-slate-900/50 via-slate-950 to-black border-slate-800/50 backdrop-blur-xl">
+      <motion.div
+        className="absolute inset-0 opacity-30 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10"
+        animate={{
+          x: ['-100%', '100%'],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: 'linear',
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl px-6 mx-auto space-y-8">
+        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-4"
+          >
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+              className="text-cyan-400"
+            >
+              <Disc size={40} />
+            </motion.div>
+            <div>
+              <h3 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
+                StyloEFX
+              </h3>
+              <p className="text-sm text-slate-400">Cinematic Visuals & Audio</p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-6"
+          >
+            <motion.a
+              whileHover={{ scale: 1.15, y: -3 }}
+              whileTap={{ scale: 0.95 }}
+              href="https://www.youtube.com/@styloefx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 p-3 text-slate-400 transition-all duration-300 rounded-full bg-slate-800/50 hover:text-red-500 hover:bg-slate-800 backdrop-blur-sm"
+            >
+              <Youtube size={24} />
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.15, y: -3 }}
+              whileTap={{ scale: 0.95 }}
+              href="https://www.instagram.com/styloefx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 p-3 text-slate-400 transition-all duration-300 rounded-full bg-slate-800/50 hover:text-pink-500 hover:bg-slate-800 backdrop-blur-sm"
+            >
+              <Instagram size={24} />
+            </motion.a>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="pt-8 text-center border-t border-slate-800/50"
+        >
+          <p className="text-sm text-slate-500">
+            © {new Date().getFullYear()} StyloEFX. All rights reserved. Crafted with passion.
+          </p>
+        </motion.div>
+      </div>
+    </footer>
+  );
+};
+
+export default function StyloEFX() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
-    const sections = document.querySelectorAll("section");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => sections.forEach((section) => observer.unobserve(section));
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const nextPoster = () =>
-    setCurrent((prev) => (prev + 1) % healthcarePosters.length);
-  const prevPoster = () =>
-    setCurrent((prev) => (prev - 1 + healthcarePosters.length) % healthcarePosters.length);
-
-  const scrollToSection = (id: string) => {
-    const section = document.getElementById(id);
-    if (section) section.scrollIntoView({ behavior: "smooth" });
+  const handlePlayPause = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
   };
 
-  const navItems = ["Home", "Posters", "Other", "Logo Designs", "Services", "About", "Tools", "Contact"];
-  const idMap: Record<string, string> = {
-    home: "home",
-    posters: "healthcare",
-    other: "other",
-    "logo designs": "logos",
-    services: "services",
-    about: "about",
-    tools: "tools",
-    contact: "contact",
+  const handleMuteToggle = () => {
+    if (audioRef.current) {
+      audioRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
+  const songs = [
+    {
+      lyrics: `I'm just waking up at 10am\nI skip my breakfast\nI wanna watch movie Day by night\nI won't do work\nI will never sleep before 11pm\nIt's my life\nIt's my routine\nI want to be alone\nI won't trust anyone\nI don't like anything too much\nI am not a bad but also not a good\nJust Saying.This my life`,
+      title: "I'm just waking up",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+    {
+      lyrics: `Magarasi Magarasanum\nOnnu sernthachu\nKalayana mudichivaika\nNeram koodivanthachu\nKetti Mellam adichum\nPonnu sirichum malaiya mathiyachu\nIrukudumbam onnu sera\nManmakkal aananthathil sirika`,
+      title: "Ketti Mellam",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+    {
+      lyrics: `You Be The one\nJust raise like a sun\nGo on your own way,\ndont follow anyone\nNo matter what anyone says,\ndon't be offended\nBe happy with everyone\nLearn good things and\nteach them to others\nDon't tell anyone or\nanything until you win\nYou too, may you win and\nmake others Victorious\nJust forget the victory\nLike the setting sun`,
+      title: "Raise Like a Sun",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+    {
+      lyrics: `Just looking at you is enough\nIt's enough to just listen\nto you talk\nIt's enough for you to know\nthat I love you\nIt's enough making me happy\nby seeing your smile\nThis is enough for me\nIt's enough...`,
+      title: "It's enough",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+    {
+      lyrics: `En thanthai yaga unnai parpaenae\nEn thaai pola unna valarpaenae\nEn ulagae ne vada unna konjida\nEn uyirae vada polam ooru suthida`,
+      title: "En Thanthaiyaga",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+    {
+      lyrics: `Chinna siripum sirikala\nPattathellam ethuvum marakala\nEn iraiva intha vazhvae\nEpo varum enthann saavae\nNan seitha paavam ethuvo\nNee kuduthah  vazhkai ithuvo\nIntha thanimaiyin nilai marumo`,
+      title: "Chinna Siripum",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+    {
+      lyrics: `engirundhu vanthavanuu ninaikatha\nunnakaga poranthavan naandhana \nvena verupellam thalli  vechi\nvanthu en kaigal anachi \nada da unna parka vanthen\nada da unnodu pesa virumbinaen\nada da en vazhvin artham neeyae\nun siripinin oliyum nanthanae\nunnodu sandaiyil sirika\nnamakaga nam ulagam piraka\nNam kadhalai sernthu poliya\nPidithathai alli koduka \nUlaginil engum paraka`,
+      title: "Kaigal Anachi",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+    {
+      lyrics: `neeyum avalum sernthal  \nsandhosa siripum koodi varu \nkadhal pookal poothu kulungum \nkarumegam vilagum \nvelicham unnai anaikum\nvazhthu malaigal kotti theerkum`,
+      title: "Neeyum Avalum",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+    {
+      lyrics: `nam kaetpadhai avan kuduthuvital\nintha ulagamae irunduvidum\nnam ninaithathai avan nadathivittal\npoo chaediyil pookal udhirndhuvidum`,
+      title: "En Iraiva",
+      instagramUrl: "https://www.instagram.com/styloefx"
+    },
+  ];
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
   };
 
   return (
-    <motion.div className="min-h-screen antialiased bg-gradient-to-b from-gray-900 via-slate-900 to-black text-slate-100">
-      {/* Header */}
+    <div id="top" className="min-h-screen overflow-hidden text-white bg-gradient-to-br from-slate-950 via-slate-900 to-black">
+      <ParallaxBackground />
+
+      <FloatingMusicNote delay={0} left="5%" />
+      <FloatingMusicNote delay={5} left="25%" />
+      <FloatingMusicNote delay={10} left="75%" />
+      <FloatingMusicNote delay={15} left="90%" />
+
       <motion.header
-        className="sticky top-0 z-50 flex flex-wrap items-center justify-between max-w-6xl px-4 py-6 mx-auto bg-transparent"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrollY > 50
+            ? 'bg-slate-950/90 backdrop-blur-2xl shadow-2xl shadow-cyan-500/5 border-b border-slate-800/50'
+            : 'bg-gradient-to-b from-slate-950/80 via-slate-900/50 to-transparent backdrop-blur-md'
+        }`}
       >
-        <motion.h1
-          className="text-xl font-semibold tracking-tight md:text-2xl whitespace-nowrap"
-          whileHover={{ scale: 1.1, color: "#fbbf24" }}
-        >
-          Bharath Krishna S
-        </motion.h1>
-
-        {/* Navbar */}
-        <nav className="flex items-center gap-4 mt-2 text-sm sm:mt-0 opacity-90">
-          {/* Desktop menu */}
-          <div className="hidden gap-4 sm:flex">
-            {navItems.map((item) => (
-              <motion.a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className={`hover:underline transition-all ${
-                  activeSection === item.toLowerCase()
-                    ? "text-amber-400 scale-110 font-semibold"
-                    : "text-slate-100"
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(idMap[item.toLowerCase()]);
-                }}
-              >
-                {item}
-              </motion.a>
-            ))}
-          </div>
-
-          {/* Mobile 3-dot menu */}
-          <div className="relative sm:hidden">
-            <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 text-xl">
-              <HiDotsVertical />
-            </button>
-
-            {menuOpen && (
-              <div className="absolute right-0 z-50 flex flex-col w-40 gap-2 p-4 rounded-lg bg-slate-800">
-                {navItems.map((item) => (
-                  <button
-                    key={item}
-                    className="text-left text-slate-100 hover:text-amber-400"
-                    onClick={() => {
-                      scrollToSection(idMap[item.toLowerCase()]);
-                      setMenuOpen(false);
-                    }}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </nav>
-      </motion.header>
-
-      <motion.main
-        className="max-w-6xl px-4 pb-20 mx-auto"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        {/* Home Section */}
-        <section id="home" className="grid items-center grid-cols-1 gap-8 py-12 md:grid-cols-2">
+        <div className="flex items-center justify-between px-6 py-5 mx-auto md:px-10 max-w-7xl">
           <motion.div
-            className="space-y-6"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0, transition: { staggerChildren: 0.2 } },
-            }}
+            whileHover={{ scale: 1.05 }}
+            className="flex items-center gap-3 cursor-pointer"
+            onClick={() => scrollToSection('top')}
           >
-            <motion.p
-              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
-              className="text-sm uppercase text-amber-400"
-            >
-              Motion • Video • Design
-            </motion.p>
-            <motion.h2
-              variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
-              className="text-3xl font-bold leading-tight md:text-4xl"
-            >
-              Hi, I'm Bharath Krishna S — motion editor & visual designer.
-            </motion.h2>
-            <motion.p
-              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
-              className="max-w-xl text-slate-300"
-            >
-              I’m a passionate graphic designer specializing in creating visually compelling posters, motion graphics, and digital content.
-            </motion.p>
             <motion.div
-              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
-              className="flex flex-wrap gap-3"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+              className="text-cyan-400"
             >
-              <button
-                onClick={() => scrollToSection("healthcare")}
-                className="inline-flex items-center gap-2 px-4 py-2 text-black bg-amber-400 rounded-2xl hover:scale-105"
-              >
-                View My Works
-              </button>
-              <button
-                onClick={() => scrollToSection("contact")}
-                className="inline-flex items-center gap-2 px-4 py-2 border rounded-2xl hover:bg-slate-800"
-              >
-                Contact
-              </button>
+              <Disc size={36} />
             </motion.div>
+            <h1 className="text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
+              StyloEFX
+            </h1>
           </motion.div>
 
-          <div className="w-full">
-            <div className="p-4 shadow-2xl bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl">
-              <div className="relative flex items-center justify-center h-64 overflow-hidden md:h-80 rounded-xl">
-                <video
-                  src="/images/showcase.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="object-cover w-full h-full rounded-xl"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Tools Section */}
-        <section id="tools" className="py-12">
-          <h3 className="mb-6 text-2xl font-semibold">Tools I Use</h3>
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-7">
-            {tools.map((tool) => (
-              <motion.div
-                key={tool.name}
-                className="flex flex-col items-center p-4 transition cursor-pointer bg-slate-800 rounded-xl"
-                whileHover={{ scale: 1.15, rotate: 5, backgroundColor: "#fbbf24" }}
-                transition={{ type: "spring", stiffness: 200 }}
+          <nav className="hidden gap-8 md:flex">
+            {['Home', 'Lyrics', 'About'].map((section, index) => (
+              <motion.button
+                key={section}
+                onClick={() => scrollToSection(section === 'Home' ? 'top' : section.toLowerCase())}
+                className="relative text-slate-300 group"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 + 0.3 }}
               >
-                <div className="text-amber-300">{tool.icon}</div>
-                <p className="mt-2 text-sm text-center">{tool.name}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* ✅ Health Care Poster Slider */}
-        <section id="healthcare" className="py-12">
-          <h3 className="mb-6 text-2xl font-semibold text-center">Health Care Posters</h3>
-          <div className="relative w-full h-[60vh] sm:h-[70vh] md:h-[80vh] flex justify-center items-center overflow-hidden">
-            <AnimatePresence>
-              {healthcarePosters.map((poster, idx) =>
-                idx === current && (
-                  <motion.img
-                    key={poster.id}
-                    src={poster.src}
-                    alt={poster.title}
-                    className="absolute w-auto max-w-[70%] md:max-w-[50%] rounded-2xl shadow-2xl cursor-pointer hover:scale-105"
-                    initial={{ opacity: 0, scale: 0.8, rotate: -2 }}
-                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                    exit={{ opacity: 0, scale: 0.8, rotate: 2 }}
-                    transition={{ duration: 0.8, ease: "easeInOut" }}
-                    whileHover={{ scale: 1.05, rotate: 1 }}
-                  />
-                )
-              )}
-            </AnimatePresence>
-            <button
-              onClick={prevPoster}
-              className="absolute p-2 text-white transition -translate-y-1/2 rounded-full top-1/2 left-2 bg-black/30 hover:bg-black/50"
-            >
-              ‹
-            </button>
-            <button
-              onClick={nextPoster}
-              className="absolute p-2 text-white transition -translate-y-1/2 rounded-full top-1/2 right-2 bg-black/30 hover:bg-black/50"
-            >
-              ›
-            </button>
-            <div className="absolute flex gap-2 bottom-4">
-              {healthcarePosters.map((_, idx) => (
-                <span
-                  key={idx}
-                  className={`w-3 h-3 rounded-full transition cursor-pointer ${
-                    idx === current ? "bg-amber-400" : "bg-slate-600"
-                  }`}
-                  onClick={() => setCurrent(idx)}
+                <span className="relative z-10 font-medium transition-colors duration-300 group-hover:text-white">
+                  {section}
+                </span>
+                <motion.span
+                  className="absolute left-0 right-0 -bottom-1 h-0.5 bg-gradient-to-r from-cyan-500 to-blue-500"
+                  initial={{ scaleX: 0 }}
+                  whileHover={{ scaleX: 1 }}
+                  transition={{ duration: 0.3 }}
                 />
-              ))}
-            </div>
-          </div>
-        </section>
+              </motion.button>
+            ))}
+          </nav>
 
-        {/* ✅ Other Designs */}
-        <section id="other" className="py-12">
-          <h3 className="mb-6 text-2xl font-semibold text-center">Other Designs</h3>
-          <div className="relative w-full overflow-hidden">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="p-2 text-white transition-colors duration-300 rounded-xl bg-slate-800/50 hover:bg-slate-800 md:hidden backdrop-blur-sm"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </motion.button>
+        </div>
+
+        <AnimatePresence>
+          {isMenuOpen && (
             <motion.div
-              className="flex gap-4 w-max"
-              animate={{ x: ["0%", "-100%"] }}
-              transition={{
-                repeat: Infinity,
-                duration: otherPosters.length * 4,
-                ease: "linear",
-              }}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="border-t md:hidden bg-slate-950/95 backdrop-blur-2xl border-slate-800/50"
             >
-              {otherPosters.concat(otherPosters).map((poster, idx) => (
-                <div
-                  key={idx}
-                  className="flex-shrink-0 min-w-[220px] sm:min-w-[260px] md:min-w-[300px] flex justify-center"
-                >
-                  <img
-                    src={poster.src}
-                    alt={poster.title}
-                    className="object-contain h-48 transition-transform duration-300 shadow-lg rounded-xl sm:h-56 md:h-64 hover:scale-105"
-                  />
-                </div>
-              ))}
+              <nav className="flex flex-col gap-1 p-4">
+                {['Home', 'Lyrics', 'About'].map((section, index) => (
+                  <motion.button
+                    key={section}
+                    onClick={() => scrollToSection(section === 'Home' ? 'top' : section.toLowerCase())}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="px-4 py-3 text-left transition-all duration-300 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/50"
+                  >
+                    {section}
+                  </motion.button>
+                ))}
+              </nav>
             </motion.div>
-          </div>
-        </section>
+          )}
+        </AnimatePresence>
+      </motion.header>
 
-        {/* ✅ Logo Designs Section */}
-<section id="logos" className="py-12">
-  <h3 className="mb-6 text-2xl font-semibold text-center">Logo Designs</h3>
-  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 justify-items-center">
-    {[
-      { src: "/images/logo1.png", alt: "Logo 1" },
-      { src: "/images/logo2.png", alt: "Logo 2" },
-    ].map((logo, idx) => (
-      <motion.div
-        key={idx}
-        className="p-4 rounded-full shadow-lg cursor-pointer bg-slate-800"
-        whileHover={{ scale: 1.1, rotate: 2, boxShadow: "0 0 20px #fbbf24" }}
-        transition={{ type: "spring", stiffness: 200 }}
-      >
-        <img
-          src={logo.src}
-          alt={logo.alt}
-          className="object-contain w-40 h-40 rounded-full md:w-48 md:h-48"
-        />
-      </motion.div>
-    ))}
-  </div>
-</section>
+      <div className="h-24" />
 
-        {/* ✅ Services */}
-<section id="services" className="max-w-6xl px-4 py-12 mx-auto bg-slate-900/20 rounded-2xl">
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.8 }}
-    className="mb-8 text-center"
-  >
-    <h3 className="text-2xl font-semibold">Services I Offer</h3>
-    <p className="max-w-xl mx-auto mt-2 text-slate-300">
-      I provide a range of services to bring your ideas to life with professional visual content.
-    </p>
-  </motion.div>
+      <section className="relative px-4 py-24 overflow-hidden md:py-40 md:px-6">
+        <motion.div
+          className="absolute text-cyan-400/30 transform -translate-y-1/2 left-8 md:left-16 top-1/2"
+          animate={{
+            y: [0, -40, 0],
+            rotate: [0, 20, -20, 0],
+            scale: [1, 1.15, 1]
+          }}
+          transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
+        >
+          <Radio size={60} className="md:w-24 md:h-24" />
+        </motion.div>
 
-  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-    {[
-      {
-        title: "Motion Graphics",
-        desc: "Create dynamic animations for videos, ads, and social media.",
-        icon: <FaVideo size={28} />,
-      },
-      {
-        title: "Poster Design",
-        desc: "Design visually striking posters for events, campaigns, and promotions.",
-        icon: <SiAdobephotoshop size={28} />,
-      },
-      {
-        title: "Video Editing",
-        desc: "Edit and enhance videos for projects, ads, and YouTube content.",
-        icon: <SiAdobepremierepro size={28} />,
-      },
-      {
-        title: "Social Media Content",
-        desc: "Craft engaging content optimized for Instagram, Facebook, and YouTube.",
-        icon: <SiCanva size={28} />,
-      },
-      {
-        title: "Logo Designs",  // ✅ New Service
-        desc: "Create unique and memorable logos for brands, businesses, and projects.",
-        icon: <SiAdobeillustrator size={28} />, // Illustrator icon
-      },
-    ].map((service) => (
-      <motion.div
-        key={service.title}
-        className="flex flex-col items-center p-6 transition cursor-pointer bg-slate-800 rounded-xl hover:bg-amber-400 hover:text-black"
-        whileHover={{ scale: 1.05 }}
-      >
-        <div className="mb-4 text-amber-300">{service.icon}</div>
-        <h4 className="text-lg font-semibold">{service.title}</h4>
-        <p className="mt-2 text-center text-slate-200">{service.desc}</p>
-      </motion.div>
-    ))}
-  </div>
-</section>
+        <motion.div
+          className="absolute text-purple-400/30 transform -translate-y-1/2 right-8 md:right-16 top-1/2"
+          animate={{
+            y: [0, 40, 0],
+            rotate: [0, -20, 20, 0],
+            scale: [1, 1.15, 1]
+          }}
+          transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
+        >
+          <Waves size={60} className="md:w-24 md:h-24" />
+        </motion.div>
 
-
-        {/* ✅ About */}
-        <section id="about" className="max-w-6xl px-4 py-12 mx-auto">
+        <div className="relative z-10 max-w-5xl mx-auto text-center">
           <motion.div
-            className="grid items-center grid-cols-1 gap-8 p-6 md:grid-cols-2 bg-slate-800/20 rounded-2xl"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+          >
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-semibold border rounded-full text-cyan-400 bg-cyan-500/10 border-cyan-500/20 backdrop-blur-sm"
+            >
+              <Sparkles size={16} />
+              Cinematic Visual Experience
+            </motion.div>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="mb-6 text-5xl font-black leading-tight text-transparent md:text-7xl lg:text-8xl bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400"
+            >
+              Creative Visuals
+            </motion.h2>
+
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="h-1 mx-auto mb-8 rounded-full w-36 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500"
+            />
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.8 }}
+            className="max-w-3xl px-4 mx-auto mb-12 text-lg leading-relaxed md:text-xl text-slate-400"
+          >
+            At StyloEFX, we craft cinematic edits, stylish visuals, and digital magic that define the future of media.
+            Experience the art of storytelling through stunning visuals and captivating audio.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 0.6 }}
+            className="flex flex-wrap justify-center gap-4"
+          >
+            <motion.button
+              whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(6, 182, 212, 0.3)' }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => scrollToSection('lyrics')}
+              className="px-8 py-4 font-bold text-white transition-all duration-300 shadow-xl rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
+            >
+              Explore Lyrics
+            </motion.button>
+
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => scrollToSection('about')}
+              className="px-8 py-4 font-bold transition-all duration-300 border-2 text-slate-300 rounded-2xl border-slate-700 hover:border-cyan-500 hover:text-white hover:bg-slate-800/50 backdrop-blur-sm"
+            >
+              Learn More
+            </motion.button>
+          </motion.div>
+        </div>
+      </section>
+
+      <motion.section
+        id="lyrics"
+        className="relative px-4 py-20 mx-auto md:px-10 max-w-7xl"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+      >
+        <div className="mb-16 text-center">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            className="inline-flex items-center gap-2 px-4 py-2 mb-4 text-sm font-semibold border rounded-full text-purple-400 bg-purple-500/10 border-purple-500/20"
           >
-            {/* Profile PNG */}
-            <div className="flex justify-center order-last md:justify-start md:order-first">
-              <motion.div
-                className="p-1 rounded-full"
-                animate={{
-                  borderColor: ["#fbbf24", "#38bdf8", "#f472b6", "#fbbf24"],
-                }}
-                transition={{ duration: 4, repeat: Infinity, repeatType: "loop" }}
-                style={{ borderWidth: "4px", borderStyle: "solid" }}
-              >
-                <img
-                  src="/images/profile.png"
-                  alt="Bharath Krishna S"
-                  className="w-40 h-40 rounded-full shadow-2xl md:w-56 md:h-56 lg:w-72 lg:h-72"
-                />
-              </motion.div>
-            </div>
-
-            {/* About Text */}
-            <div className="flex flex-col justify-center order-first space-y-4 text-center md:order-last md:text-left">
-              <h3 className="text-3xl font-bold text-amber-400">About Me</h3>
-              <p className="leading-relaxed text-slate-300">
-                I’m a creative designer and video editor who loves combining visuals with storytelling. I specialize in graphic design, motion editing, and promotional content that speaks directly to the audience.
-              </p>
-              <p className="text-slate-400">
-                Always learning and experimenting with new tools, I aim to create designs that inspire and communicate clearly.
-              </p>
-            </div>
+            <Music size={16} />
+            Our Collection
           </motion.div>
-        </section>
 
-        {/* ✅ Contact */}
-        <section id="contact" className="py-12 text-center">
-          <h3 className="mb-6 text-2xl font-semibold">Contact Me</h3>
-          <div className="flex flex-wrap justify-center gap-6 text-2xl">
-            <motion.a
-              href="mailto:bharathkrishnas@gmail.com"
-              className="text-amber-400 hover:scale-110"
-              whileHover={{ scale: 1.2 }}
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="mb-4 text-4xl font-black text-transparent md:text-6xl bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400"
+          >
+            Song Lyrics
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-lg text-slate-400"
+          >
+            Explore our collection of original lyrics and lyric videos
+          </motion.p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {songs.map((song, i) => (
+            <SongCard
+              key={i}
+              lyrics={song.lyrics}
+              title={song.title}
+              index={i}
+              instagramUrl={song.instagramUrl}
+            />
+          ))}
+        </div>
+      </motion.section>
+
+      <motion.section
+        className="relative px-4 py-24 overflow-hidden md:px-10"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-blue-500/5 to-purple-500/5" />
+
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <div className="mb-16 text-center">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-4 text-4xl font-black text-white md:text-6xl"
             >
-              <FaEnvelope />
-            </motion.a>
-            <motion.a
-              href="tel:+919876543210"
-              className="text-amber-400 hover:scale-110"
-              whileHover={{ scale: 1.2 }}
+              Featured Songs
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="text-lg italic text-cyan-400"
             >
-              <FaPhone />
-            </motion.a>
-            <motion.a
-              href="https://wa.me/919876543210"
-              className="text-amber-400 hover:scale-110"
-              whileHover={{ scale: 1.2 }}
-            >
-              <FaWhatsapp />
-            </motion.a>
-            <motion.a
-              href="https://linkedin.com/in/bharathkrishnas"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-400 hover:scale-110"
-              whileHover={{ scale: 1.2 }}
-            >
-              <FaLinkedin />
-            </motion.a>
+              DM for Custom Lyrics
+            </motion.p>
           </div>
-        </section>
-      </motion.main>
 
-      {/* Footer */}
-      <footer className="py-6 text-center text-slate-500">
-        © {new Date().getFullYear()} Bharath Krishna S — All Rights Reserved.
-      </footer>
-    </motion.div>
+          <div className="relative w-full overflow-hidden">
+            <motion.div
+              className="flex items-center gap-6"
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ repeat: Infinity, duration: 40, ease: 'linear' }}
+            >
+              {songs.concat(songs).map((song, i) => (
+                <motion.div
+                  key={i}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className="flex-shrink-0 overflow-hidden transition-all duration-500 border shadow-2xl bg-gradient-to-br from-slate-900/95 via-slate-800/80 to-slate-900/95 backdrop-blur-xl border-slate-700/30 rounded-3xl w-80 hover:border-cyan-500/40 hover:shadow-cyan-500/20"
+                >
+                  <div className="p-6 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <motion.div
+                          animate={{ rotate: [0, 360] }}
+                          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+                          className="p-2 rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20"
+                        >
+                          <Music className="text-cyan-400" size={20} />
+                        </motion.div>
+                        <h3 className="font-bold text-white">{song.title}</h3>
+                      </div>
+                    </div>
+
+                    <p className="text-sm leading-relaxed text-slate-300 whitespace-pre-line line-clamp-8">
+                      {song.lyrics}
+                    </p>
+
+                    {song.instagramUrl && (
+                      <motion.a
+                        href={song.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="flex items-center justify-center gap-2 px-4 py-2 mt-4 font-semibold text-white transition-all duration-300 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600"
+                      >
+                        <Play size={16} />
+                        Watch on Instagram
+                      </motion.a>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </motion.section>
+
+      <motion.section
+        id="about"
+        className="max-w-6xl px-4 py-24 mx-auto md:px-10"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+      >
+        <div className="mb-20 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-2 mb-4 text-sm font-semibold border rounded-full text-cyan-400 bg-cyan-500/10 border-cyan-500/20"
+          >
+            <Sparkles size={16} />
+            About Us
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="mb-6 text-4xl font-black text-transparent md:text-6xl bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400"
+          >
+            About StyloEFX
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="max-w-3xl mx-auto text-lg leading-relaxed md:text-xl text-slate-400"
+          >
+            StyloEFX is more than just a channel — it's a creative journey. With a passion for premium edits
+            and artistic visuals, we bring cinematic experiences to life, blending technology with imagination
+            to create unforgettable digital content.
+          </motion.p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          <Feature
+            icon={<Music />}
+            title="Creative Vision"
+            desc="Cinematic storytelling and bold visual language that captivates audiences."
+            delay={0}
+          />
+          <Feature
+            icon={<Disc />}
+            title="Innovation"
+            desc="Exploring new textures, soundscapes, and cutting-edge techniques."
+            delay={0.1}
+          />
+          <Feature
+            icon={<Headphones />}
+            title="Passion"
+            desc="Relentless craft and obsession for detail in every project."
+            delay={0.2}
+          />
+        </div>
+      </motion.section>
+
+      <Footer />
+
+      <audio
+        ref={audioRef}
+        loop
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      />
+
+      <MusicPlayer
+        isPlaying={isPlaying}
+        isMuted={isMuted}
+        onPlayPause={handlePlayPause}
+        onMuteToggle={handleMuteToggle}
+      />
+    </div>
   );
 }
