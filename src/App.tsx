@@ -4,6 +4,7 @@ import {
   SiAdobepremierepro,
   SiAdobeaftereffects,
   SiAdobephotoshop,
+  SiAdobeillustrator, // ✅ Added Illustrator
   SiDavinciresolve,
   SiCanva,
 } from "react-icons/si";
@@ -31,10 +32,12 @@ const posters = [
 const healthcarePosters = posters.slice(0, 9);
 const otherPosters = posters.slice(9);
 
+// ✅ Updated Tools List
 const tools = [
   { name: "Premiere Pro", icon: <SiAdobepremierepro size={28} /> },
   { name: "After Effects", icon: <SiAdobeaftereffects size={28} /> },
   { name: "Photoshop", icon: <SiAdobephotoshop size={28} /> },
+  { name: "Illustrator", icon: <SiAdobeillustrator size={28} /> }, // ✅ Illustrator Added
   { name: "DaVinci Resolve", icon: <SiDavinciresolve size={28} /> },
   { name: "Canva", icon: <SiCanva size={28} /> },
   { name: "CapCut", icon: <FaVideo size={28} /> },
@@ -78,11 +81,12 @@ export default function App() {
     if (section) section.scrollIntoView({ behavior: "smooth" });
   };
 
-  const navItems = ["Home", "Posters", "Other", "Services", "About", "Tools", "Contact"];
+  const navItems = ["Home", "Posters", "Other", "Logo Designs", "Services", "About", "Tools", "Contact"];
   const idMap: Record<string, string> = {
     home: "home",
     posters: "healthcare",
     other: "other",
+    "logo designs": "logos",
     services: "services",
     about: "about",
     tools: "tools",
@@ -93,7 +97,7 @@ export default function App() {
     <motion.div className="min-h-screen antialiased bg-gradient-to-b from-gray-900 via-slate-900 to-black text-slate-100">
       {/* Header */}
       <motion.header
-        className="sticky top-0 z-50 flex flex-wrap items-center justify-between max-w-6xl px-4 py-6 mx-auto"
+        className="sticky top-0 z-50 flex flex-wrap items-center justify-between max-w-6xl px-4 py-6 mx-auto bg-transparent"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
@@ -227,7 +231,7 @@ export default function App() {
         {/* Tools Section */}
         <section id="tools" className="py-12">
           <h3 className="mb-6 text-2xl font-semibold">Tools I Use</h3>
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-6">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-7">
             {tools.map((tool) => (
               <motion.div
                 key={tool.name}
@@ -242,7 +246,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Health Care Slider */}
+        {/* ✅ Health Care Poster Slider */}
         <section id="healthcare" className="py-12">
           <h3 className="mb-6 text-2xl font-semibold text-center">Health Care Posters</h3>
           <div className="relative w-full h-[60vh] sm:h-[70vh] md:h-[80vh] flex justify-center items-center overflow-hidden">
@@ -289,7 +293,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* ✅ Updated Other Designs Slider */}
+        {/* ✅ Other Designs */}
         <section id="other" className="py-12">
           <h3 className="mb-6 text-2xl font-semibold text-center">Other Designs</h3>
           <div className="relative w-full overflow-hidden">
@@ -318,58 +322,88 @@ export default function App() {
           </div>
         </section>
 
-        {/* Services Section */}
-        <section id="services" className="max-w-6xl px-4 py-12 mx-auto bg-slate-900/20 rounded-2xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mb-8 text-center"
-          >
-            <h3 className="text-2xl font-semibold">Services I Offer</h3>
-            <p className="max-w-xl mx-auto mt-2 text-slate-300">
-              I provide a range of services to bring your ideas to life with professional visual content.
-            </p>
-          </motion.div>
+        {/* ✅ Logo Designs Section */}
+<section id="logos" className="py-12">
+  <h3 className="mb-6 text-2xl font-semibold text-center">Logo Designs</h3>
+  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 justify-items-center">
+    {[
+      { src: "/images/logo1.png", alt: "Logo 1" },
+      { src: "/images/logo2.png", alt: "Logo 2" },
+    ].map((logo, idx) => (
+      <motion.div
+        key={idx}
+        className="p-4 rounded-full shadow-lg cursor-pointer bg-slate-800"
+        whileHover={{ scale: 1.1, rotate: 2, boxShadow: "0 0 20px #fbbf24" }}
+        transition={{ type: "spring", stiffness: 200 }}
+      >
+        <img
+          src={logo.src}
+          alt={logo.alt}
+          className="object-contain w-40 h-40 rounded-full md:w-48 md:h-48"
+        />
+      </motion.div>
+    ))}
+  </div>
+</section>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-            {[
-              {
-                title: "Motion Graphics",
-                desc: "Create dynamic animations for videos, ads, and social media.",
-                icon: <FaVideo size={28} />,
-              },
-              {
-                title: "Poster Design",
-                desc: "Design visually striking posters for events, campaigns, and promotions.",
-                icon: <SiAdobephotoshop size={28} />,
-              },
-              {
-                title: "Video Editing",
-                desc: "Edit and enhance videos for projects, ads, and YouTube content.",
-                icon: <SiAdobepremierepro size={28} />,
-              },
-              {
-                title: "Social Media Content",
-                desc: "Craft engaging content optimized for Instagram, Facebook, and YouTube.",
-                icon: <SiCanva size={28} />,
-              },
-            ].map((service) => (
-              <motion.div
-                key={service.title}
-                className="flex flex-col items-center p-6 transition cursor-pointer bg-slate-800 rounded-xl hover:bg-amber-400 hover:text-black"
-                whileHover={{ scale: 1.05 }}
-              >
-                <div className="mb-4 text-amber-300">{service.icon}</div>
-                <h4 className="text-lg font-semibold">{service.title}</h4>
-                <p className="mt-2 text-center text-slate-200">{service.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        {/* ✅ Services */}
+<section id="services" className="max-w-6xl px-4 py-12 mx-auto bg-slate-900/20 rounded-2xl">
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8 }}
+    className="mb-8 text-center"
+  >
+    <h3 className="text-2xl font-semibold">Services I Offer</h3>
+    <p className="max-w-xl mx-auto mt-2 text-slate-300">
+      I provide a range of services to bring your ideas to life with professional visual content.
+    </p>
+  </motion.div>
 
-        {/* About Me Section */}
+  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+    {[
+      {
+        title: "Motion Graphics",
+        desc: "Create dynamic animations for videos, ads, and social media.",
+        icon: <FaVideo size={28} />,
+      },
+      {
+        title: "Poster Design",
+        desc: "Design visually striking posters for events, campaigns, and promotions.",
+        icon: <SiAdobephotoshop size={28} />,
+      },
+      {
+        title: "Video Editing",
+        desc: "Edit and enhance videos for projects, ads, and YouTube content.",
+        icon: <SiAdobepremierepro size={28} />,
+      },
+      {
+        title: "Social Media Content",
+        desc: "Craft engaging content optimized for Instagram, Facebook, and YouTube.",
+        icon: <SiCanva size={28} />,
+      },
+      {
+        title: "Logo Designs",  // ✅ New Service
+        desc: "Create unique and memorable logos for brands, businesses, and projects.",
+        icon: <SiAdobeillustrator size={28} />, // Illustrator icon
+      },
+    ].map((service) => (
+      <motion.div
+        key={service.title}
+        className="flex flex-col items-center p-6 transition cursor-pointer bg-slate-800 rounded-xl hover:bg-amber-400 hover:text-black"
+        whileHover={{ scale: 1.05 }}
+      >
+        <div className="mb-4 text-amber-300">{service.icon}</div>
+        <h4 className="text-lg font-semibold">{service.title}</h4>
+        <p className="mt-2 text-center text-slate-200">{service.desc}</p>
+      </motion.div>
+    ))}
+  </div>
+</section>
+
+
+        {/* ✅ About */}
         <section id="about" className="max-w-6xl px-4 py-12 mx-auto">
           <motion.div
             className="grid items-center grid-cols-1 gap-8 p-6 md:grid-cols-2 bg-slate-800/20 rounded-2xl"
@@ -399,46 +433,58 @@ export default function App() {
             {/* About Text */}
             <div className="flex flex-col justify-center order-first space-y-4 text-center md:order-last md:text-left">
               <h3 className="text-3xl font-bold text-amber-400">About Me</h3>
-              <p className="text-base leading-relaxed text-slate-300 md:text-lg">
-                I am a motion editor & visual designer specializing in creating visually compelling posters, motion graphics, and digital content. My passion lies in transforming ideas into engaging visuals that tell a story and capture attention.
+              <p className="leading-relaxed text-slate-300">
+                I’m a creative designer and video editor who loves combining visuals with storytelling. I specialize in graphic design, motion editing, and promotional content that speaks directly to the audience.
               </p>
-              <p className="text-base leading-relaxed text-slate-300 md:text-lg">
-                With expertise in Adobe Creative Suite and various design tools, I bring precision, creativity, and professionalism to every project I take on.
+              <p className="text-slate-400">
+                Always learning and experimenting with new tools, I aim to create designs that inspire and communicate clearly.
               </p>
-              
             </div>
           </motion.div>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="py-12">
-          <center>
-          <button
-                onClick={() => scrollToSection("contact")}
-                className="self-center px-6 py-2 mt-4 text-black bg-amber-400 rounded-2xl md:self-start hover:scale-105"
-              >
-                Get in Touch
-              </button>
-          <h3 className="mb-6 text-2xl font-semibold text-center"></h3>
-          <div className="flex flex-wrap justify-center gap-6 text-lg">
-            <a href="mailto:bharathkrishna@example.com" className="flex items-center gap-2 hover:text-amber-400">
-              <FaEnvelope /> Email
-            </a>
-            <a href="tel:+1234567890" className="flex items-center gap-2 hover:text-amber-400">
-              <FaPhone /> Call
-            </a>
-            <a href="https://wa.me/1234567890" target="_blank" className="flex items-center gap-2 hover:text-amber-400">
-              <FaWhatsapp /> WhatsApp
-            </a>
-            <a href="https://linkedin.com/in/bharathkrishna" target="_blank" className="flex items-center gap-2 hover:text-amber-400">
-              <FaLinkedin /> LinkedIn
-            </a>
-            </div>
-            </center>
+        {/* ✅ Contact */}
+        <section id="contact" className="py-12 text-center">
+          <h3 className="mb-6 text-2xl font-semibold">Contact Me</h3>
+          <div className="flex flex-wrap justify-center gap-6 text-2xl">
+            <motion.a
+              href="mailto:bharathkrishnas@gmail.com"
+              className="text-amber-400 hover:scale-110"
+              whileHover={{ scale: 1.2 }}
+            >
+              <FaEnvelope />
+            </motion.a>
+            <motion.a
+              href="tel:+919876543210"
+              className="text-amber-400 hover:scale-110"
+              whileHover={{ scale: 1.2 }}
+            >
+              <FaPhone />
+            </motion.a>
+            <motion.a
+              href="https://wa.me/919876543210"
+              className="text-amber-400 hover:scale-110"
+              whileHover={{ scale: 1.2 }}
+            >
+              <FaWhatsapp />
+            </motion.a>
+            <motion.a
+              href="https://linkedin.com/in/bharathkrishnas"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-400 hover:scale-110"
+              whileHover={{ scale: 1.2 }}
+            >
+              <FaLinkedin />
+            </motion.a>
+          </div>
         </section>
-        
       </motion.main>
+
+      {/* Footer */}
+      <footer className="py-6 text-center text-slate-500">
+        © {new Date().getFullYear()} Bharath Krishna S — All Rights Reserved.
+      </footer>
     </motion.div>
-    
   );
 }
