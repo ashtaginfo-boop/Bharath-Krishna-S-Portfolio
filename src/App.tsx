@@ -545,6 +545,7 @@ export default function App() {
             className="object-contain w-24 h-24 transition-transform duration-300 rounded-full sm:w-28 sm:h-28 md:w-32 md:h-32 group-hover:scale-110"
           />
         </div>
+
         <div className="mt-3 text-center">
           <h4 className="text-sm font-bold text-white sm:text-base">{logo.title}</h4>
           <p className="text-xs sm:text-sm text-slate-400">{logo.description}</p>
